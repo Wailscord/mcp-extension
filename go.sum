@@ -1,7 +1,7 @@
 github.com/SKevo18/vue-ai-component/go v0.6.5 h1:34Xt8wz7j6e1d2AQ/oSdRw4qERz9MyfdZ54ZgVgDtcU=
 github.com/SKevo18/vue-ai-component/go v0.6.5/go.mod h1:HJ1LYrzAWVTmGAQV+QfuonsexugZZGyfhhsP+Fzm9+w=
-github.com/Wailscord/app/sdk v1.0.0 h1:acMTDUZuXV9a1YL8X3SA21PNlvVo74VyYn0pUN4lL3o=
-github.com/Wailscord/app/sdk v1.0.0/go.mod h1:xIbleVJsjhK+5SjF3YpbdeBfQYEndffvhEBQVkb9IWQ=
+github.com/Wailscord/app/sdk v1.1.0 h1:kY7cVbovA8Gvab56U4fznfciun8Upu4Fuxx8Yv12wZU=
+github.com/Wailscord/app/sdk v1.1.0/go.mod h1:xIbleVJsjhK+5SjF3YpbdeBfQYEndffvhEBQVkb9IWQ=
 github.com/Wailscord/debug-extension v1.0.0 h1:R13kph80qa61WI8y2S0A2jO4GFC8vYKGv4ivGyBpOYA=
 github.com/Wailscord/debug-extension v1.0.0/go.mod h1:jkf/Ss7vpob8uheIc/iTmLYIbr89iW4fX+ebSciTKfA=
 github.com/golang-jwt/jwt/v5 v5.3.1 h1:kYf81DTWFe7t+1VvL7eS+jKFVWaUnK9cB1qbwn63YCY=

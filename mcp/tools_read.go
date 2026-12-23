@@ -69,6 +69,7 @@ func readTools(srv toolServer) {
 		Description: "Lists a channel's pinned messages, newest pin first.",
 		Properties:  map[string]func(*jsonschema.Schema){"limit": mcpframework.Between(1, 50)}}, AreaMessages, "", listPins)
 	srv.Tool(read("get_settings", "Get settings", "Returns user_settings (protobuf JSON) and guild_settings (notifications). Partially visible servers include only readable channel overrides. After the desktop UI sends its first snapshot, device_settings exposes read-only display and typing preferences.", mcpframework.PrivateData), AreaSettings, needs(ClassSettings), getSettings)
+	srv.Tool(read("list_extensions", "List extensions", "Lists the installed Wailscord extensions with their state, settings and current values. A secret setting is true if it is set.", mcpframework.PrivateData), AreaSettings, needs(ClassSettings), listExtensions)
 	srv.Tool(read("list_relationships", "List relationships", "Lists friends, blocked users and pending friend requests.", mcpframework.PrivateData), AreaFriends, needs(ClassRelationships), listRelationships)
 }
 

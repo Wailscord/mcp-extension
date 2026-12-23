@@ -3,7 +3,7 @@ module github.com/Wailscord/mcp-extension
 go 1.27.1
 
 require (
-	github.com/Wailscord/app/sdk v1.0.0
+	github.com/Wailscord/app/sdk v1.1.0
 	github.com/Wailscord/debug-extension v1.0.0
 	github.com/google/jsonschema-go v0.4.3
 	github.com/modelcontextprotocol/go-sdk v1.8.0

@@ -22,7 +22,8 @@
     "discord.write",
     "discord.gateway",
     "events",
-    "tools"
+    "tools",
+    "extensions"
   ],
   "settings": [
     {

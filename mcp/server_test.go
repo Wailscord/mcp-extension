@@ -676,7 +676,7 @@ func TestWriteActionSelection(t *testing.T) {
 	cs = h.session(h.token(Policy{Actions: only("send_message", "update_settings")}))
 	check()
 	cs = h.session(h.token(Policy{Classes: policy.Classes}))
-	check("update_settings")
+	check("update_extension", "update_settings")
 }
 
 func TestWriteAllowedAndAsk(t *testing.T) {

@@ -51,7 +51,7 @@ The server only accepts connections from your own computer. You can change its p
 
 A new token can read public channels, DMs with bots and settings. It can't read private channels or DMs with people, and it can't write or manage anything. Choose Deny by default to start without any access.
 
-The closest rule counts: a thread's rule comes before its channel's, then the category's and the server's. Allowing a server includes its private channels. Tools of other extensions need Read under Extensions. An agent can never do more than your own account.
+The closest rule counts: a thread's rule comes before its channel's, then the category's and the server's. Allowing a server includes its private channels. Tools of other extensions need Read under Extensions. Write under Settings also lets an agent turn your installed extensions on or off and change their settings, but not install any or change this one. An agent can never do more than your own account.
 
 Action Limits block single actions or make them ask first. They never add access.
 

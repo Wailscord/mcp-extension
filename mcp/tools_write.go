@@ -50,6 +50,8 @@ func writeTools(srv toolServer) {
 		Description: "Removes a guild member from an active thread. Requires Manage Threads or ownership of a private thread."}, AreaThreads, needsWrite, removeThreadMember)
 	srv.Tool(write("update_settings", "Update settings",
 		"Changes user settings with a partial PreloadedUserSettings protobuf in JSON form, or notification settings with guild_id and guild_settings. For partially visible servers, only channel_overrides keyed by readable channel ID can change."), AreaSettings, needs(ClassSettings), updateSettings)
+	srv.Tool(write("update_extension", "Update extension",
+		"Turns an installed Wailscord extension on or off, or changes its settings. It can't install extensions or change the MCP server itself."), AreaSettings, needs(ClassSettings), updateExtension)
 }
 
 type allowedMentions struct {
