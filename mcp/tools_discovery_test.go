@@ -87,6 +87,7 @@ func TestPreviewReadsWithoutJoining(t *testing.T) {
 	h.mustCall(secret, "preview_server", beta, `"preview":true`)
 	h.mustCall(secret, "list_channels", beta, `"name":"chat"`)
 	h.mustCall(secret, "list_servers", nil, `"name":"Beta","preview":true`)
+	h.expect(secret, "list_members", map[string]any{"guild_id": "200", "query": "a"}, "preview mode")
 	h.mustCall(secret, "preview_server", map[string]any{"guild_id": "300"}, `"name":"Gamma"`)
 	h.expect(secret, "list_channels", beta, "server not found")
 	h.mustCall(secret, "stop_preview", nil, "ok")

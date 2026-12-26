@@ -65,6 +65,9 @@ func listMembers(ctx context.Context, s *session, in listMembersIn) (any, error)
 	if err != nil {
 		return nil, err
 	}
+	if s.st().lurking(gid) {
+		return nil, errors.New("Discord doesn't list the members of a server in preview mode")
+	}
 	limit := in.Limit
 	if limit <= 0 || limit > 100 {
 		limit = 25
