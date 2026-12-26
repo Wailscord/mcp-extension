@@ -191,7 +191,7 @@ export const CLASS_LABELS: Record<ClassName, string> = {
 
 export const CLASS_NOTES: Partial<Record<ClassName, string>> = {
   profile: "Name, picture, bio, status and connections. Reading needs no grant.",
-  servers: "Join, create, leave and mute servers. The list of servers follows the server rules.",
+  servers: "Join, create, leave and mute servers. The list of servers follows the server rules. Finding and previewing public servers doesn't need this.",
   api: "Any other Discord request, with unfiltered answers. Channels and servers it names follow their own rules. Sign-in and payments are always blocked.",
 };
 

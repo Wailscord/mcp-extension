@@ -39,6 +39,8 @@ type instance struct {
 	device  atomic.Pointer[deviceSettings]
 	client  clientRequests
 
+	previews sync.Map
+
 	refreshing sync.Mutex
 	tools      atomic.Pointer[toolset]
 

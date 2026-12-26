@@ -283,13 +283,17 @@ func (p Policy) ExtensionAccess(id string) Decision {
 	return resolve([]layer{{LevelClass, p.Extensions[id]}, {LevelDefault, Rule{Read: Deny}}}, "")
 }
 
+func (p Policy) serverRule(id snowflake.ID) Decision {
+	return resolve([]layer{{LevelServer, p.Guilds[id]}, p.fallback(Rule{Read: Allow, Write: Deny})}, "")
+}
+
 func (p Policy) GuildAccess(st view, id snowflake.ID) Decision {
 	if !st.CanViewGuild(id) {
 		d := Decision{ReadFrom: LevelDiscord}
 		d.noActions(LevelDiscord)
 		return d
 	}
-	d := resolve([]layer{{LevelServer, p.Guilds[id]}, p.fallback(Rule{Read: Allow, Write: Deny})}, "")
+	d := p.serverRule(id)
 	if (d.Write != Deny || d.Manage != Deny) && st.lurking(id) {
 		d.noActions(LevelDiscord)
 	}
@@ -352,9 +356,10 @@ func (p Policy) lookupChannel(st view, id snowflake.ID) (sdk.ChannelInfo, Decisi
 
 func guildIsLurking(st sdk.State, id snowflake.ID) bool {
 	raw, ok := st.Lookup(sdk.EntityGuild, id)
-	if !ok {
-		return false
-	}
+	return ok && isLurking(st, id, raw)
+}
+
+func isLurking(st sdk.State, id snowflake.ID, raw json.RawMessage) bool {
 	var guild struct {
 		JoinedAt   json.RawMessage `json:"joined_at"`
 		Properties struct {

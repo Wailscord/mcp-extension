@@ -139,14 +139,25 @@ var friendActions = []action{
 }
 
 var membershipActions = []action{
+	{name: "list_discovery_categories", title: "List discovery categories", about: "Lists the categories of Server Discovery for discover_servers.", area: AreaMembership, class: read,
+		on: onAnything, method: "GET", path: "/discovery/categories", keep: []string{"id", "name"},
+		prepare: func(_ context.Context, _ *session, c *call) error {
+			c.query.Set("locale", "en-US")
+			c.query.Set("primary_only", "false")
+			return nil
+		}},
 	{name: "join_server", title: "Join server", about: "Joins a server with an invite code.", area: AreaMembership, class: write, on: onMembership, method: "POST",
 		path: "/invites/{code}", params: []param{code("invite code")}, keep: []string{"code", "guild", "channel", "new_member"},
 		prepare: func(_ context.Context, s *session, c *call) error { c.body["session_id"] = s.d.SessionID(); return nil }},
 	{name: "leave_server", title: "Leave server", about: "Leaves a server.", area: AreaMembership, class: destructive, on: onMembership, method: "DELETE",
 		path: "/users/@me/guilds/{guild_id}", params: []param{pathID("guild_id", "server ID")},
 		prepare: func(_ context.Context, s *session, c *call) error {
-			if _, err := s.readGuild(c.text("guild_id")); err != nil {
+			id, err := s.readGuild(c.text("guild_id"))
+			if err != nil {
 				return err
+			}
+			if s.st().lurking(id) {
+				return errors.New("the user only previews this server. Use stop_preview")
 			}
 			c.body["lurking"] = false
 			return nil

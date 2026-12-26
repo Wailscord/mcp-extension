@@ -600,6 +600,7 @@ type guild struct {
 	Properties  *guildProps `json:"properties,omitempty"`
 	MemberCount int         `json:"member_count,omitempty"`
 	Features    []string    `json:"features,omitempty"`
+	Preview     bool        `json:"preview,omitempty"`
 	Roles       []role      `json:"roles,omitempty"`
 	Access      *access     `json:"access,omitempty"`
 	Debug       *debugInfo  `json:"debug,omitempty"`

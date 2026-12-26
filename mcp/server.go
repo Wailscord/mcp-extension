@@ -98,6 +98,7 @@ func (e *instance) newServer(extensions []sdk.ToolProvider) *toolset {
 	messageTools(toolServer{set})
 	actionTools(toolServer{set})
 	clientTools(toolServer{set})
+	discoveryTools(toolServer{set})
 	apiTools(toolServer{set})
 	extensionTools(toolServer{set}, e.log)
 	resources(srv)

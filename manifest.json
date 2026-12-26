@@ -3,7 +3,7 @@
   "api": 1,
   "id": "mcp",
   "name": "MCP Server",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "description": "Lets AI agents use your Discord account through MCP, with the access you choose.",
   "author": "Wailscord",
   "platforms": [

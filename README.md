@@ -3,6 +3,7 @@
 This extension lets AI agents use your Discord account through [Wailscord](https://github.com/Wailscord/app). You choose what each agent can access. It works on desktop systems only, because Android can't run its server.
 
 - Agents can do most of what you can: read and search messages, write their own, join voice and moderate servers.
+- Agents can find public servers in Server Discovery and read them in preview mode without joining.
 - Every agent connects with its own token, which you can edit or revoke at any time.
 - You decide what a token can access, down to a single channel or conversation.
 - You can make actions wait until you approve them in Wailscord.
@@ -50,6 +51,8 @@ The server only accepts connections from your own computer. You can change its p
 | Manage | Do what moderators do, such as editing channels or banning members |
 
 A new token can read public channels, DMs with bots and settings. It can't read private channels or DMs with people, and it can't write or manage anything. Choose Deny by default to start without any access.
+
+A new token can also preview public servers, but not join them. Joining needs Write under Joining and leaving servers. To stop previews too, block Preview server in Action Limits. Each agent has one preview open at a time, and it closes after 30 minutes.
 
 The closest rule counts: a thread's rule comes before its channel's, then the category's and the server's. Allowing a server includes its private channels. Tools of other extensions need Read under Extensions. Write under Settings also lets an agent turn your installed extensions on or off and change their settings, but not install any or change this one. An agent can never do more than your own account.
 

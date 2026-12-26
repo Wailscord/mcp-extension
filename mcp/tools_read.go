@@ -37,7 +37,7 @@ func readTools(srv toolServer) {
 		return mcpframework.Tool{Name: name, Title: title, Description: desc, Class: mcpframework.Read, Exposes: ex}
 	}
 	srv.Tool(read("whoami", "Who am I", "Returns the logged-in Discord user and this token's access by class.", mcpframework.PrivateData), AreaProfile, "", whoami)
-	srv.Tool(read("list_servers", "List servers", "Lists the servers this token can see.", mcpframework.PrivateData), AreaServer, "", listServers)
+	srv.Tool(read("list_servers", "List servers", "Lists the servers this token can see. With preview, the user isn't a member.", mcpframework.PrivateData), AreaServer, "", listServers)
 	srv.Tool(read("get_server", "Get server", "Returns a server's details and roles.", mcpframework.PrivateData), AreaServer, "", getServer)
 	const channelHint = " Forum and media channels include available_tags. With Debug enabled, live Stage channels include stage_instance_id."
 	srv.Tool(read("list_channels", "List channels", "Lists the channels of a server that this token can read. Active threads are included."+channelHint, exposes), AreaChannels, "", listChannels)
@@ -102,6 +102,7 @@ type serverSummary struct {
 	Description string       `json:"description,omitempty"`
 	MemberCount int          `json:"member_count,omitempty"`
 	Partial     bool         `json:"partial,omitempty"`
+	Preview     bool         `json:"preview,omitempty"`
 	Debug       *debugInfo   `json:"debug,omitempty"`
 }
 
@@ -118,7 +119,7 @@ func listServers(_ context.Context, s *session, _ noInput) (any, error) {
 		if !visible {
 			continue
 		}
-		sum := serverSummary{ID: g.ID, Name: g.Name, Debug: s.debugOf(g.ID)}
+		sum := serverSummary{ID: g.ID, Name: g.Name, Preview: isLurking(s.st(), g.ID, raw), Debug: s.debugOf(g.ID)}
 		if d.Read {
 			sum.Description, sum.MemberCount = g.Description, g.MemberCount
 		} else {
@@ -149,6 +150,7 @@ func getServer(_ context.Context, s *session, in guildIn) (any, error) {
 	if !d.Read {
 		return serverSummary{ID: g.ID, Name: g.Name, Partial: true}, nil
 	}
+	g.Preview = isLurking(s.st(), id, raw)
 	g.Access, g.Debug = accessOf(d), s.debugOf(g.ID)
 	g.Roles = slices.DeleteFunc(g.Roles, func(r role) bool { return r.ID == 0 || r.guildID != 0 && r.guildID != id })
 	slices.SortFunc(g.Roles, func(a, b role) int {
