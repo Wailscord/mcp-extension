@@ -110,9 +110,13 @@ func (e *instance) authenticate(r *http.Request) (*mcpframework.Identity, *sessi
 	if !ok {
 		return nil, nil, nil
 	}
-	t, ok, saved, err := e.tokens.lookup(mcpframework.HashToken(secret), time.Now())
+	hash := mcpframework.HashToken(secret)
+	t, ok, saved, err := e.tokens.lookup(hash, time.Now())
 	if err != nil {
 		e.log.Warn("mcp record token use", "err", err)
+	}
+	if !ok && e.tokens.known(hash) {
+		return nil, nil, mcpframework.Unauthorized("this token belongs to a Discord account that isn't signed in to Wailscord right now")
 	}
 	if !ok {
 		return nil, nil, mcpframework.Unauthorized("unknown or revoked token")

@@ -4,9 +4,12 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"net/http"
+	"net/http/httptest"
 	"path/filepath"
 	"slices"
+	"strings"
 	"testing"
 
 	mcpframework "github.com/myoo-ai/mcp-framework"
@@ -68,6 +71,30 @@ func TestAccountBoundTokens(t *testing.T) {
 	}
 	if postTools(t, h.url(), second) != http.StatusUnauthorized || postTools(t, h.url(), first) != http.StatusOK {
 		t.Fatal("restart lost the account binding")
+	}
+}
+
+func TestRefusalNamesItsReason(t *testing.T) {
+	h := newHarness(t)
+	secret := h.token(Policy{})
+	refusal := func(token string) string {
+		r := httptest.NewRequestWithContext(t.Context(), "POST", path, nil)
+		r.Header.Set("Authorization", "Bearer "+token)
+		_, _, err := h.ext.authenticate(r)
+		return fmt.Sprint(err)
+	}
+	for name, d := range map[string]sdk.Discord{"other account": alternateAccount(), "logged out": nil} {
+		h.setDiscord(d)
+		if got := refusal(secret); !strings.Contains(got, "isn't signed in") {
+			t.Errorf("%s: refusal = %q", name, got)
+		}
+	}
+	h.setDiscord(h.d)
+	h.call("tokens.revoke", map[string]any{"id": h.ext.tokens.list()[0].ID})
+	for name, token := range map[string]string{"wrong": tokenPrefix + "wrong", "revoked": secret} {
+		if got := refusal(token); !strings.Contains(got, "unknown or revoked") {
+			t.Errorf("%s token: refusal = %q", name, got)
+		}
 	}
 }
 

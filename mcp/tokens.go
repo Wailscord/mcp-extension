@@ -284,6 +284,12 @@ func (s *tokenStore) active(subject string) bool {
 	return false
 }
 
+func (s *tokenStore) known(hash string) bool {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return slices.ContainsFunc(s.tokens, func(t Token) bool { return !t.AccountID.IsZero() && t.Hash == hash })
+}
+
 func (s *tokenStore) lookup(hash string, now time.Time) (t Token, ok, saved bool, err error) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
